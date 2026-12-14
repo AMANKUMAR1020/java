@@ -1,4 +1,5 @@
 package structureDesignPattern.AdapterPattern;
 
-public class NotificationService {
+interface NotificationService {
+    void send(String to,String subject,String body);
 }

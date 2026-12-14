@@ -1,4 +1,9 @@
 package com.example.SpringEcom.model.dto;
 
-public class OrderItemResponse {
-}
+import java.math.BigDecimal;
+
+public record OrderItemResponse(
+        String productName,
+        int quantity,
+        BigDecimal totalPrice
+) {}

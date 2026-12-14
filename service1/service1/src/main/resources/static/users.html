@@ -1,10 +1,155 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>$Title$</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users — Service One</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #24243e, #0f0c29);
+            color: #fff;
+            padding: 48px 24px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        header { text-align: center; margin-bottom: 32px; }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        h1 span {
+            background: linear-gradient(90deg, #7f5af0, #2cb67d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        #search {
+            width: min(360px, 90%);
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+        #search:focus { border-color: #7f5af0; }
+
+        .grid {
+            margin-top: 32px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 26px 20px;
+            text-align: center;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .card img {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            border: 2px solid rgba(127, 90, 240, 0.6);
+            margin-bottom: 14px;
+        }
+
+        .card h3 { font-size: 17px; margin-bottom: 4px; }
+
+        .card .email {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 13px;
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .card .meta {
+            display: inline-block;
+            font-size: 12px;
+            color: #2cb67d;
+            background: rgba(44, 182, 125, 0.12);
+            border: 1px solid rgba(44, 182, 125, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 0;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .error { color: #ef4565; }
+    </style>
 </head>
 <body>
-$END$
+<div class="container">
+    <header>
+        <h1>Meet the <span>Users</span></h1>
+        <input id="search" type="text" placeholder="🔍 Search by name or email...">
+    </header>
+
+    <main id="grid" class="grid">
+        <div class="message">Loading users…</div>
+    </main>
+</div>
+
+<script>
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    let users = [];
+
+    async function loadUsers() {
+        try {
+            const res = await fetch('/users');
+            if (!res.ok) throw new Error('API returned ' + res.status);
+            const data = await res.json();
+            users = data.users;
+            render(users);
+        } catch (err) {
+            grid.innerHTML = `<div class="message error">⚠️ Failed to load users: ${err.message}</div>`;
+        }
+    }
+
+    function render(list) {
+        grid.innerHTML = list.length === 0
+            ? '<div class="message">No users match your search.</div>'
+            : list.map(u => `
+                <div class="card">
+                    <img src="${u.image}" alt="${u.firstName}">
+                    <h3>${u.firstName} ${u.lastName}</h3>
+                    <p class="email">${u.email}</p>
+                    <span class="meta">${u.age} yrs · ${u.role ?? 'user'}</span>
+                </div>
+            `).join('');
+    }
+
+    search.addEventListener('input', () => {
+        const q = search.value.toLowerCase();
+        render(users.filter(u =>
+            `${u.firstName} ${u.lastName} ${u.email}`.toLowerCase().includes(q)
+        ));
+    });
+
+    loadUsers();
+</script>
 </body>
 </html>

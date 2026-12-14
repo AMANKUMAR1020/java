@@ -1,4 +1,6 @@
 package com.example.SpringEcom.model.dto;
 
-public class OrderItemRequest {
-}
+public record OrderItemRequest(
+        int productId,
+        int quantity
+) {}

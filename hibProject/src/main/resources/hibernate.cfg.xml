@@ -1,0 +1,21 @@
+<hibernate-configuration xmlns="http://www.hibernate.org/xsd/orm/cfg">
+    <session-factory>
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/demo</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">0000</property>
+
+        <property name="hibernate.hbm2ddl.auto">update</property> <!--it create table check duplicate data-->
+<!--        <property name="hibernate.hbm2ddl.auto">create</property> &lt;!&ndash; it drop data everytime and create new table &ndash;&gt;-->
+
+        <property name="hibernate.dialect">org.hibernate.dialect.PostgreSQLDialect</property>
+
+        <property name="hibernate.show.sql">true</property>
+        <property name="hibernate.format.sql">true</property>
+
+        <mapping class="org.example.Student"/>
+        
+
+    </session-factory>
+</hibernate-configuration>
+
